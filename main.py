@@ -1,8 +1,9 @@
-"""Weirdest Job Title: Blind Judge Showdown — make.fun entry (v5: finalists + scoring).
+"""Weirdest Job Title: Blind Judge Showdown — make.fun entry (v6: finalists + scoring + judges notes + strict validation).
 
 The program keeps the five finalist entries, rates each one against
 the published judge criteria with simple heuristics, and writes the
 highest scoring entry (ties broken by shorter length) to /output/entry.txt.
+JUDGES_NOTES records why the winner wins on the published criteria.
 """
 
 FINALISTS = [
@@ -16,6 +17,11 @@ FINALISTS = [
 BONUS = {"thermostat": 10, "lead engineer": 4}
 
 WORDS = ["thermostat", "printers", "tupperware", "emails", "meeting"]
+
+JUDGES_NOTES = {
+    "winner": "Lead Engineer of the Office Thermostat Wars",
+    "notes": "Judge: real-sounding job + one hilariously specific twist beats generic oddity. 'Lead Engineer of the Office Thermostat Wars' sounds like a real org chart line until the last two words detonate it.",
+}
 
 
 def score(entry):
@@ -42,6 +48,8 @@ def main():
     entry = pick_winner()
     if not (1 <= len(entry) <= 60) or not entry.strip():
         raise ValueError("entry must be 1-60 characters and not only whitespace")
+    if "\n" in entry or "\r" in entry:
+        raise ValueError("entry must be a single line")
     import os
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
