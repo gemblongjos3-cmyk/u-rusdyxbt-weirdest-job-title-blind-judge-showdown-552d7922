@@ -1,10 +1,12 @@
-"""Weirdest Job Title: Blind Judge Showdown — make.fun entry (v6: finalists + scoring + judges notes + strict validation).
+"""Weirdest Job Title: Blind Judge Showdown — make.fun entry (v7: finalists + scoring + judges notes + strict validation).
 
 The program keeps the five finalist entries, rates each one against
 the published judge criteria with simple heuristics, and writes the
 highest scoring entry (ties broken by shorter length) to /output/entry.txt.
 JUDGES_NOTES records why the winner wins on the published criteria.
 """
+
+MAX_CHARS = 60
 
 FINALISTS = [
     "Lead Engineer of the Office Thermostat Wars",
@@ -46,7 +48,7 @@ def pick_winner():
 
 def main():
     entry = pick_winner()
-    if not (1 <= len(entry) <= 60) or not entry.strip():
+    if not (1 <= len(entry) <= MAX_CHARS) or not entry.strip():
         raise ValueError("entry must be 1-60 characters and not only whitespace")
     if "\n" in entry or "\r" in entry:
         raise ValueError("entry must be a single line")
